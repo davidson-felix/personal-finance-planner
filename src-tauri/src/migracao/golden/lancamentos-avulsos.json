@@ -1,0 +1,8 @@
+{
+  "lancamentos": [
+    { "id": "a1", "categoria": "Mercado", "valor": 150.0, "ano": "2025", "mes": "jan", "descricao": "Feira do sábado", "criadoEm": "2025-01-05T10:00:00.000Z" },
+    { "id": "a2", "categoria": "Lazer", "valor": 50.5, "ano": "2025", "mes": "Janeiro", "descricao": "Cinema", "criadoEm": "2025-01-06T10:00:00.000Z" },
+    { "id": "a3", "categoria": "Farmácia", "valor": 89.99999999999999, "ano": "2025", "mes": "FEV", "criadoEm": "2025-02-01T10:00:00.000Z" },
+    { "id": "a1", "categoria": "Mercado", "valor": 999.0, "ano": "2025", "mes": "JAN", "descricao": "repetido no lote", "criadoEm": "2025-01-07T10:00:00.000Z" }
+  ]
+}

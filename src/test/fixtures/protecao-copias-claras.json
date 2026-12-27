@@ -1,0 +1,23 @@
+{
+  "lista": {
+    "diarios": {
+      "quantidade": 2,
+      "tamanhoBytes": 8192
+    },
+    "preMigracao": {
+      "quantidade": 1,
+      "tamanhoBytes": 4096
+    },
+    "preRestauracao": {
+      "quantidade": 3,
+      "tamanhoBytes": 12288
+    },
+    "totalArquivos": 6,
+    "totalBytes": 24576
+  },
+  "resultado": {
+    "apagados": 5,
+    "bytesLiberados": 20480,
+    "falhas": 1
+  }
+}

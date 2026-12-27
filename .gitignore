@@ -1,0 +1,57 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+*.local
+
+# Databases & local backups (never commit real financial data)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.planbak
+*.bak
+backups/
+Backups*/
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Personal documents & spreadsheets (exceptions below for synthetic demo/test fixtures)
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.doc
+!demo-data/**
+!src-tauri/tests/fixtures/cotacoes/tesouro-amostra.csv
+!src-tauri/tests/fixtures/b3_movimentacao_ficticia.xlsx
+!src-tauri/tests/fixtures/b3_movimentacao_vazia.xlsx
+!src-tauri/tests/fixtures/b3_movimentacao_so_cabecalho.xlsx
+
+# Logs & caches
+*.log
+__pycache__/
+*.py[cod]
+.vitest/
+coverage/
+docs/capturas/
+
+# Editor & local tooling
+.vscode/
+.idea/
+.agents/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,43 @@
+{
+  "totalCamadas": 8,
+  "camadasLigadas": 3,
+  "discoProtegido": {
+    "ativo": true,
+    "declaradoEm": "2026-01-10T09:00:00.000Z"
+  },
+  "pastasSeguras": {
+    "ativo": true,
+    "ultimaVerificacao": "2026-01-12T09:12:00.000Z",
+    "alertaSincronizacao": "pasta_sincronizada_onedrive",
+    "pastasAfetadas": [
+      "C:\\Exemplo\\OneDrive\\Dados"
+    ]
+  },
+  "bancoCifrado": {
+    "ativo": false,
+    "ativadoEm": null,
+    "backupRecenteDisponivel": true,
+    "migracaoPendente": false
+  },
+  "modoPrivacidade": {
+    "ativo": false,
+    "sempreAbrirOculto": false
+  },
+  "capturaBloqueada": {
+    "ativo": false,
+    "naoAplicada": false
+  },
+  "bloqueioInatividade": {
+    "ativo": true,
+    "minutos": 5,
+    "travarNaBandeja": false
+  },
+  "backupCifrado": {
+    "ultimoTesteEm": "2026-01-12T10:00:00.000Z",
+    "validoParaBancoCifrado": true
+  },
+  "resumoIA": {
+    "ativo": false,
+    "caminhoArquivo": null
+  }
+}

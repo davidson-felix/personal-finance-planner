@@ -1,0 +1,45 @@
+{
+  "chart": {
+    "result": [
+      {
+        "meta": {
+          "currency": "BRL",
+          "symbol": "PETR4.SA",
+          "exchangeName": "SAO",
+          "fullExchangeName": "Sao Paulo",
+          "instrumentType": "EQUITY",
+          "firstTradeDate": 946890000,
+          "regularMarketTime": 1728676800,
+          "hasPrePostMarketData": false,
+          "gmtoffset": -10800,
+          "timezone": "BRT",
+          "exchangeTimezoneName": "America/Sao_Paulo",
+          "regularMarketPrice": 37.85,
+          "chartPreviousClose": 37.50,
+          "priceHint": 2,
+          "currentTradingPeriod": {
+            "pre": { "timezone": "BRT", "start": 1728644400, "end": 1728651600, "gmtoffset": -10800 },
+            "regular": { "timezone": "BRT", "start": 1728651600, "end": 1728678000, "gmtoffset": -10800 },
+            "post": { "timezone": "BRT", "start": 1728678000, "end": 1728681600, "gmtoffset": -10800 }
+          },
+          "dataGranularity": "1d",
+          "range": "5d",
+          "validRanges": ["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"]
+        },
+        "timestamp": [1728306000, 1728392400, 1728478800, 1728565200, 1728651600],
+        "indicators": {
+          "quote": [
+            {
+              "low": [37.10, 37.20, 37.30, 37.40, 37.50],
+              "high": [38.00, 38.10, 38.20, 38.30, 38.40],
+              "open": [37.20, 37.30, 37.40, 37.50, 37.60],
+              "volume": [1000000, 1100000, 1200000, 1300000, 1400000],
+              "close": [37.50, 37.60, 37.70, 37.80, 37.85]
+            }
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

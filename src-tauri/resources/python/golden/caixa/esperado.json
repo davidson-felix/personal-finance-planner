@@ -1,0 +1,44 @@
+[
+  {
+    "arquivo": "sint-99pay-mercado.png",
+    "valor": 57.3,
+    "dataPagamento": "2026-10-08",
+    "destinatario": "MERCADO FICTICIO LTDA"
+  },
+  {
+    "arquivo": "sint-99pay-mercado-2.png",
+    "valor": 61.2,
+    "dataPagamento": "2026-10-09",
+    "destinatario": "MERCADO FICTICIO LTDA"
+  },
+  {
+    "arquivo": "sint-99pay-farmacia.png",
+    "valor": 123.45,
+    "dataPagamento": "2026-10-05",
+    "destinatario": "FARMACIA EXEMPLO SA"
+  },
+  {
+    "arquivo": "sint-inter-padaria.png",
+    "valor": 18.9,
+    "dataPagamento": "2026-10-07",
+    "destinatario": "Padaria Imaginaria"
+  },
+  {
+    "arquivo": "sint-inter-posto.png",
+    "valor": 200.0,
+    "dataPagamento": "2026-10-02",
+    "destinatario": "Posto Teste Combustiveis"
+  },
+  {
+    "arquivo": "sint-picpay-sorveteria.png",
+    "valor": 32.0,
+    "dataPagamento": "2026-10-06",
+    "destinatario": "Sorveteria Modelo"
+  },
+  {
+    "arquivo": "sint-picpay-livraria.png",
+    "valor": 89.9,
+    "dataPagamento": "2026-10-03",
+    "destinatario": "Livraria Inventada"
+  }
+]

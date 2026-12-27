@@ -1,0 +1,511 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Subconjunto latin + latin-ext só — ver comentário em fonts-latin.css. */
+@import "./fonts-latin.css";
+
+/*
+ * App único-tema: dark OLED "Raycast/Linear Command Center" (decisão de
+ * design da — não há alternância claro/escuro, então os tokens do
+ * shadcn ficam definidos direto em :root, sem bloco .dark separado.
+ */
+
+@theme {
+  /* superficies Bugatti La Voiture Noire */
+  --color-bg: #000000;
+  --color-bg-elevated: #050507;
+  --color-surface: #0b0b0e;
+  --color-surface-hover: #141418;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-hover: rgba(255, 255, 255, 0.16);
+  /* borda de campo e de interruptor: 3,80:1 sobre a superfície (WCAG 1.4.11 pede 3:1) */
+  --color-field-border: rgba(255, 255, 255, 0.4);
+
+  /* texto */
+  --color-fg: #ffffff;
+  --color-fg-muted: #a1a1aa;
+  --color-fg-subtle: #8b8b95;
+
+  /* estados */
+  --color-positive: #34d399;
+  --color-negative: #f87171;
+  --color-warning: #f59e0b;
+  --color-cta: #22d3ee;
+  --color-cta-hover: #67e8f9;
+  --color-cta-foreground: #000000;
+  --color-focus: var(--color-cta);
+
+  /* classes de ativo na carteira */
+  --color-classe-renda-fixa: #64748b;
+  --color-classe-acoes-br: #0e7490;
+  --color-classe-fiis: #047857;
+  --color-classe-cripto: #b45309;
+
+  /* tipografia */
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Valores usam a mesma Plex Sans; tnum mantém os algarismos alinhados nas colunas. */
+  --font-mono: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono--font-feature-settings: "tnum";
+  /* rótulo de seção e ação secundária (13 px): a escala do Tailwind pula de 12 para 14 */
+  --text-rotulo: 0.8125rem;
+  /* selo em caixa alta (11 px) */
+  --text-selo: 0.6875rem;
+  /* frase do dia (15 px) */
+  --text-destaque: 0.9375rem;
+  /* nome e valor da conta da vez (22 px) */
+  --text-conta: 1.375rem;
+
+  /* raio */
+  --radius-card: 0.5rem;
+  --radius-pill: 9999px;
+}
+
+@theme static {
+  /* Grade de Filetes OLED (redesign Visão Geral) */
+  --color-bg-window: #040506;
+  --color-bg-elev: #0a0c0e;
+  --color-hairline: rgba(255, 255, 255, 0.085);
+  --color-hairline-strong: rgba(255, 255, 255, 0.16);
+  --color-pos-sobria: #6bb89c;
+  --color-coral-sobria: #d98282;
+  --color-esmeralda-bg: rgba(16, 185, 129, 0.11);
+  --color-esmeralda-bg-hover: rgba(16, 185, 129, 0.19);
+  --color-esmeralda-border: rgba(16, 185, 129, 0.30);
+  --color-esmeralda-border-hover: rgba(16, 185, 129, 0.48);
+  --color-esmeralda-fg: #6ee7b7;
+  --text-bill-name: 1.75rem;
+  --text-bill-amount: 2.875rem;
+  --container-foco: 35rem;
+  --container-analise: 42.5rem;
+  --container-busca: 35rem;
+}
+
+@utility max-w-container-foco {
+  max-width: var(--container-foco);
+}
+@utility max-w-container-analise {
+  max-width: var(--container-analise);
+}
+@utility max-w-container-busca {
+  max-width: var(--container-busca);
+}
+
+/* Séries de gráfico — `static`: o Tailwind v4 poda do CSS final a variável de
+   `@theme` que nenhuma classe usa, e estas só são lidas por
+   `var(--color-serie-N)` montado em tempo de execução (GraficoSimulacao),
+   invisível ao scanner. Sem `static`, a série 2 e a 3 saíam sem cor no
+   app instalado (v2.9.0); teste em `theme.test.ts`.
+   Slots 1–5 da paleta escura de referência, na ordem dela,
+   validados com `validate_palette.js --mode dark --surface #000000`: faixa
+   L 0.48–0.67, croma ≥ 0.10, contraste ≥ 3:1; pares adjacentes (linhas) com
+   CVD ΔE ≥ 8.4 e visão normal ≥ 19.3. Em todos os pares só os três
+   primeiros passam (aqua × magenta ΔE 1.6 para deuteranopia; amarelo ×
+   laranja 10.6): por isso "Você aportou" é tracejada, "Em dinheiro de hoje"
+   pontilhada, poupança e CDI começam desligadas e legenda, tooltip e tabela
+   sempre nomeiam a série. A cor segue a entidade (SAC é sempre a série 1),
+   nunca a posição; o "mais vantajoso" é marcado por traço e selo. */
+@theme static {
+  --color-classe-internacional: #7c3aed;
+  --container-tabela: 56rem;
+  --color-serie-1: #3987e5;
+  --color-serie-2: #d95926;
+  --color-serie-3: #199e70;
+  --color-serie-4: #c98500;
+  --color-serie-5: #d55181;
+
+  /* Escala divergente de desvio da média (src/lib/desvioMedia.ts): polos
+     `positive`/`negative`, centro cinza, degraus intermediários = mesmo matiz
+     do polo (verde h≈163°, vermelho h≈22°) com croma 0,13 — acima do piso de
+     0,10 e por cima do tom anterior (C 0,11, ainda
+     "sem graça" pro usuário); versões antigas com C 0,057–0,065 liam como
+     cinza sujo. Não sobe até o croma do polo (0,15–0,17) de propósito: aí
+     degrau e polo se confundiriam. Validado como rampa ordinal de 2 passos
+     por braço (`validate_palette.js --ordinal`): matiz único, L monotônica,
+     contraste do degrau ≥ 5:1 sobre #000 e #0B0B0E (piso ordinal é 2:1).
+     Polo × degrau ΔE 11,5–15,5, degrau × centro 15,9–17,5 — nada se
+     confunde, mas quem decide é a seta (▼▼ ▼ ● ▲ ▲▲) e a legenda escrita,
+     sempre no texto. */
+  --color-desvio-muito-abaixo: #34d399;
+  --color-desvio-abaixo: #129e6f;
+  --color-desvio-na-media: #66666f;
+  --color-desvio-acima: #c25d5c;
+  --color-desvio-muito-acima: #f87171;
+
+  /* Semáforo de gastos da Visão Geral (faixas ±5 % de desvioMedia.ts): verde
+     abaixo, amarelo na média, vermelho acima. validate_palette.js passa em CVD
+     e visão normal sobre #0B0B0E; o percentual vai sempre escrito ao lado. */
+  --color-semaforo-verde: #1fa874;
+  --color-semaforo-amarelo: #d19a00;
+  --color-semaforo-vermelho: #e0533f;
+
+  /* Conta da vez trocando: 200 ms, zerado pelo bloco prefers-reduced-motion. */
+  --animate-entra: entra 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  @keyframes entra {
+    from {
+      opacity: 0.25;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-background text-foreground;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    /* Barras de rolagem e controles nativos do WebView2 no tema escuro —
+       sem isso saem brancas sobre o fundo OLED. */
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0b0b0e;
+  --card-foreground: #ffffff;
+  --popover: #0b0b0e;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #000000;
+  --secondary: #141418;
+  --secondary-foreground: #ffffff;
+  --muted: #0b0b0e;
+  --muted-foreground: #a1a1aa;
+  --accent: #141418;
+  --accent-foreground: #ffffff;
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.07);
+  --input: rgba(255, 255, 255, 0.07);
+  --ring: rgba(255, 255, 255, 0.35);
+  --radius: 0.5rem;
+}
+
+/* Ticker de mercado: trilha duplicada (itens repetidos uma vez no JSX)
+   translada exatamente 50% da própria largura — o segundo bloco idêntico
+   emenda sem salto visível, técnica clássica de letreiro infinito sem
+   JavaScript de animação. */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Ticker T2 HD: fade lateral de 3,5% e rolagem contínua via translate3d. */
+.t2-viewport {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+.t2-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 1.625rem;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation-name: t2-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.t2-viewport:hover .t2-track,
+.t2-viewport:focus-within .t2-track,
+.t2-track.paused {
+  animation-play-state: paused;
+}
+@keyframes t2-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .t2-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: auto;
+  }
+}
+
+/* Modo compacto (Configurações → Sistema e interface): tudo do Tailwind é
+   rem, então reduzir a base encolhe texto e espaçamento na mesma proporção. */
+html[data-densidade="compacta"] {
+  font-size: 87.5%;
+}
+
+/* Só o essencial: esconde o que não responde "tenho conta vencendo?" — frase
+   do dia, cotações, gráficos e cards sem valor. Só CSS, nada sai do DOM:
+   desligar é instantâneo e não perde foco, rolagem nem campo preenchido. */
+html[data-essencial="on"] [data-nao-essencial] {
+  display: none !important;
+}
+
+/* ── Rolagem sem barras ──────────────────────────────────────────────────
+   Nenhuma barra de rolagem aparece em lugar nenhum do app; roda do mouse,
+   teclado, toque e arrastar continuam rolando igual. Sem a barra, o que avisa
+   "tem mais conteúdo" é o esmaecer da borda (.fade-rolagem), guiado pela
+   posição da rolagem (CSS puro, zero JS, zero render). */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+@property --fade-topo {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-base {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes fade-topo {
+  from {
+    --fade-topo: 0px;
+  }
+  to {
+    --fade-topo: 1.5rem;
+  }
+}
+@keyframes fade-base {
+  from {
+    --fade-base: 1.5rem;
+  }
+  to {
+    --fade-base: 0px;
+  }
+}
+
+/* Em cima: esmaece só depois de rolar. Embaixo: esmaece só enquanto há mais a rolar.
+   Sem overflow a linha do tempo fica inativa e os dois valem 0px (nada esmaece). */
+.fade-rolagem {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-topo),
+    #000 calc(100% - var(--fade-base)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-topo),
+    #000 calc(100% - var(--fade-base)),
+    transparent
+  );
+  animation:
+    fade-topo linear both,
+    fade-base linear both;
+  animation-timeline: scroll(self block), scroll(self block);
+  animation-range:
+    0px 1.5rem,
+    calc(100% - 1.5rem) 100%;
+}
+
+/* O bloco prefers-reduced-motion acima zera `animation-duration`; numa linha do tempo
+   de rolagem a duração tem de ser `auto`, senão o esmaecer some. */
+@media (prefers-reduced-motion: reduce) {
+  .fade-rolagem {
+    animation-duration: auto !important;
+  }
+}
+
+/* Margem lateral única das telas: respira em janela pequena e não estica em tela grande. */
+:root {
+  --pagina-gutter: clamp(1rem, 0.4rem + 1.6vw, 2rem);
+}
+.pagina {
+  padding-inline: var(--pagina-gutter);
+  padding-block: 1rem calc(var(--pagina-gutter) + 0.5rem);
+}
+
+/* Acento verde e cores de estado só da área da aba Orçamentos;
+   fundo, superfícies e texto vêm do tema global, como no resto do programa (decisão de produto, 30/10/2026).
+   Redefine as variáveis que as classes já leem, então o JSX segue com bg-bg, text-fg-muted etc.
+   Contraste medido: acento e estados ≥ 4,5:1 sobre bg, surface e surface-hover globais (theme.test.ts trava).
+   Cor e fonte são herdadas como valor calculado no <html>: por isso o bloco
+   também aplica fundo, cor e fonte em si mesmo. O toast do Desfazer da meta
+   (.toast-orcamento) recebe os mesmos tokens, já que o <Toaster> mora fora da aba. */
+.toast-orcamento,
+[data-tema="orcamentos"] {
+  --color-cta: #72d8a4;
+  --color-cta-hover: #9be5bf;
+  --color-cta-foreground: #0c110f;
+  --color-focus: var(--color-cta);
+  --color-positive: #3fbf86;
+  --color-warning: #f2b33d;
+  --color-negative: #f07a6e;
+  --font-sans: "IBM Plex Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --destructive: #f07a6e;
+  --ring: #72d8a4;
+
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+/* O sonner pinta o toast com --normal-* e o botão com as mesmas cores invertidas
+   (preto com botão branco); aqui o botão vira o acento verde da aba. */
+[data-sonner-toast].toast-orcamento {
+  --normal-bg: var(--color-surface);
+  --normal-text: var(--color-fg);
+  --normal-border: var(--color-border);
+}
+[data-sonner-toast][data-styled="true"].toast-orcamento [data-button] {
+  background: var(--color-cta);
+  color: var(--color-cta-foreground);
+}
+
+/* Microbarra de gravação (BarraGravacao): segmento que corre de ponta a ponta.
+   Com movimento reduzido, vira uma linha cheia e parada. */
+@keyframes barra-gravacao {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.barra-gravacao {
+  width: 40%;
+  animation: barra-gravacao 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra-gravacao {
+    width: 100%;
+    animation: none !important;
+  }
+}
+
+/* Slider nativo OLED das Calculadoras (Opção 3): WebKit e Firefox em blocos
+   separados (combinar seletores de vendor invalida a regra inteira). Contraste
+   da trilha >= 3:1 sobre #0b0b0e via --color-field-border (3,80:1). */
+.slider-oled {
+  --slider-track-size: 0.3125rem;
+  --slider-thumb-size: 0.9375rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: var(--color-field-border);
+  --slider-fill-color: var(--color-cta);
+  --slider-thumb-color: var(--color-cta);
+  --slider-direction: to right;
+  --slider-progress: 0%;
+
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slider-oled:dir(rtl) {
+  --slider-direction: to left;
+}
+.slider-oled:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.slider-oled:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* WebKit / Blink (WebView2) */
+.slider-oled::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+.slider-oled::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid var(--color-bg);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-cta) 45%, transparent);
+}
+/* Firefox */
+.slider-oled::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+.slider-oled::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+.slider-oled::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid var(--color-bg);
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-cta) 45%, transparent);
+}

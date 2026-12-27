@@ -1,0 +1,227 @@
+[
+  {
+    "calculadora": "juros_compostos",
+    "entrada": {
+      "aporteCentavos": 0,
+      "inflacaoAnualBp": 0,
+      "inicialCentavos": 100000,
+      "meses": 12,
+      "taxaAnualBp": 1200
+    },
+    "esperado": {
+      "saldoFinalCentavos": 112000,
+      "saldoRealCentavos": 112000,
+      "totalAportadoCentavos": 100000
+    },
+    "motivo": "meio centavo de arredondamento dos juros por mês, rendendo até o fim do prazo",
+    "nome": "mil reais a 12% por um ano",
+    "tolerancia": {
+      "saldoFinalCentavos": 8,
+      "saldoRealCentavos": 8,
+      "totalAportadoCentavos": 0
+    }
+  },
+  {
+    "calculadora": "juros_compostos",
+    "entrada": {
+      "aporteCentavos": 50000,
+      "inflacaoAnualBp": 450,
+      "inicialCentavos": 0,
+      "meses": 240,
+      "taxaAnualBp": 1000
+    },
+    "esperado": {
+      "saldoFinalCentavos": 35912961,
+      "saldoRealCentavos": 14891053,
+      "totalAportadoCentavos": 12000000
+    },
+    "motivo": "meio centavo de arredondamento dos juros por mês, rendendo até o fim do prazo",
+    "nome": "500 por mês a 10% por 20 anos",
+    "tolerancia": {
+      "saldoFinalCentavos": 361,
+      "saldoRealCentavos": 361,
+      "totalAportadoCentavos": 0
+    }
+  },
+  {
+    "calculadora": "juros_compostos",
+    "entrada": {
+      "aporteCentavos": 50000,
+      "inflacaoAnualBp": 450,
+      "inicialCentavos": 500000,
+      "meses": 60,
+      "taxaAnualBp": 900
+    },
+    "esperado": {
+      "saldoFinalCentavos": 4505955,
+      "saldoRealCentavos": 3615809,
+      "totalAportadoCentavos": 3500000
+    },
+    "motivo": "meio centavo de arredondamento dos juros por mês, rendendo até o fim do prazo",
+    "nome": "5 mil mais 500 por mês a 9% por 5 anos",
+    "tolerancia": {
+      "saldoFinalCentavos": 39,
+      "saldoRealCentavos": 39,
+      "totalAportadoCentavos": 0
+    }
+  },
+  {
+    "calculadora": "juros_compostos",
+    "entrada": {
+      "aporteCentavos": 100000,
+      "inflacaoAnualBp": 400,
+      "inicialCentavos": 1000000,
+      "meses": 420,
+      "taxaAnualBp": 1375
+    },
+    "esperado": {
+      "saldoFinalCentavos": 923208471,
+      "saldoRealCentavos": 233955309,
+      "totalAportadoCentavos": 43000000
+    },
+    "motivo": "meio centavo de arredondamento dos juros por mês, rendendo até o fim do prazo",
+    "nome": "10 mil mais mil por mês a 13,75% por 35 anos",
+    "tolerancia": {
+      "saldoFinalCentavos": 4163,
+      "saldoRealCentavos": 4163,
+      "totalAportadoCentavos": 0
+    }
+  },
+  {
+    "calculadora": "financiamento",
+    "entrada": {
+      "meses": 360,
+      "principalCentavos": 30000000,
+      "taxaAnualBp": 1100
+    },
+    "esperado": {
+      "price.primeiraParcelaCentavos": 274007,
+      "price.totalJurosCentavos": 68642600,
+      "sac.primeiraParcelaCentavos": 345372,
+      "sac.totalJurosCentavos": 47297826,
+      "sac.ultimaParcelaCentavos": 84061
+    },
+    "motivo": "parcela e juros arredondados ao centavo a cada mês; no Price o erro da parcela fixa rende até a última",
+    "nome": "300 mil a 11% em 30 anos",
+    "tolerancia": {
+      "price.primeiraParcelaCentavos": 2,
+      "price.totalJurosCentavos": 2867,
+      "sac.primeiraParcelaCentavos": 1,
+      "sac.totalJurosCentavos": 360,
+      "sac.ultimaParcelaCentavos": 2
+    }
+  },
+  {
+    "calculadora": "financiamento",
+    "entrada": {
+      "meses": 12,
+      "principalCentavos": 10000000,
+      "taxaAnualBp": 1268
+    },
+    "esperado": {
+      "price.primeiraParcelaCentavos": 888477,
+      "price.totalJurosCentavos": 661729,
+      "sac.primeiraParcelaCentavos": 933315,
+      "sac.totalJurosCentavos": 649878,
+      "sac.ultimaParcelaCentavos": 841665
+    },
+    "motivo": "parcela e juros arredondados ao centavo a cada mês; no Price o erro da parcela fixa rende até a última",
+    "nome": "100 mil a 12,68% em 12 meses",
+    "tolerancia": {
+      "price.primeiraParcelaCentavos": 2,
+      "price.totalJurosCentavos": 25,
+      "sac.primeiraParcelaCentavos": 1,
+      "sac.totalJurosCentavos": 12,
+      "sac.ultimaParcelaCentavos": 2
+    }
+  },
+  {
+    "calculadora": "financiamento",
+    "entrada": {
+      "meses": 12,
+      "principalCentavos": 1,
+      "taxaAnualBp": 1100
+    },
+    "esperado": {
+      "price.primeiraParcelaCentavos": 0,
+      "price.totalJurosCentavos": 0,
+      "sac.primeiraParcelaCentavos": 1,
+      "sac.totalJurosCentavos": 0,
+      "sac.ultimaParcelaCentavos": 0
+    },
+    "motivo": "parcela e juros arredondados ao centavo a cada mês; no Price o erro da parcela fixa rende até a última",
+    "nome": "1 centavo a 11% em 12 meses",
+    "tolerancia": {
+      "price.primeiraParcelaCentavos": 2,
+      "price.totalJurosCentavos": 25,
+      "sac.primeiraParcelaCentavos": 1,
+      "sac.totalJurosCentavos": 12,
+      "sac.ultimaParcelaCentavos": 2
+    }
+  },
+  {
+    "calculadora": "financiamento",
+    "entrada": {
+      "meses": 3,
+      "principalCentavos": 1000000,
+      "taxaAnualBp": 0
+    },
+    "esperado": {
+      "price.primeiraParcelaCentavos": 333333,
+      "price.totalJurosCentavos": 0,
+      "sac.primeiraParcelaCentavos": 333334,
+      "sac.totalJurosCentavos": 0,
+      "sac.ultimaParcelaCentavos": 333333
+    },
+    "motivo": "parcela e juros arredondados ao centavo a cada mês; no Price o erro da parcela fixa rende até a última",
+    "nome": "10 mil sem juros em 3 meses",
+    "tolerancia": {
+      "price.primeiraParcelaCentavos": 2,
+      "price.totalJurosCentavos": 6,
+      "sac.primeiraParcelaCentavos": 1,
+      "sac.totalJurosCentavos": 3,
+      "sac.ultimaParcelaCentavos": 2
+    }
+  },
+  {
+    "calculadora": "idade_do_milhao",
+    "entrada": {
+      "aporteMensalCentavos": 100000,
+      "idadeAtualAnos": 30,
+      "inflacaoAnualBp": 450,
+      "metaCentavos": 100000000,
+      "patrimonioAtualCentavos": 0,
+      "taxaAnualBp": 1000
+    },
+    "esperado": {
+      "meses": 277,
+      "metaCorrigidaCentavos": 276228004
+    },
+    "motivo": "o mês da meta é exato; a meta corrigida acumula o arredondamento do desconto mensal",
+    "nome": "mil por mês a 10% aos 30 anos",
+    "tolerancia": {
+      "meses": 0,
+      "metaCorrigidaCentavos": 1
+    }
+  },
+  {
+    "calculadora": "independencia",
+    "entrada": {
+      "aporteMensalCentavos": 100000,
+      "gastoMensalCentavos": 500000,
+      "patrimonioAtualCentavos": 0,
+      "taxaAnualBp": 700,
+      "taxaRetiradaBp": 400
+    },
+    "esperado": {
+      "meses": 399,
+      "numeroMagicoCentavos": 150000000
+    },
+    "motivo": "gasto anual ÷ taxa de retirada é exato; o mês em que o saldo passa do número também",
+    "nome": "gasto de 5 mil, regra dos 4%",
+    "tolerancia": {
+      "meses": 0,
+      "numeroMagicoCentavos": 0
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {"padrao": "agua", "nome": "Fatura Água SET26.pdf", "casa": true},
+  {"padrao": "CLÁRO", "nome": "fatura claro ago25.pdf", "casa": true},
+  {"padrao": "light", "nome": "Fatura Claro.pdf", "casa": false},
+  {"padrao": "   ", "nome": "qualquer.pdf", "casa": false},
+  {"padrao": "claro", "nome": "C:/Docs/Claro/Fatura Light.pdf", "casa": false},
+  {"padrao": "istanbul", "nome": "Fatura İstanbul.pdf", "casa": true},
+  {"padrao": "2a via", "nome": "Fatura 2ª via Claro.pdf", "casa": true},
+  {"padrao": "claro", "nome": "Fatura Ｃｌａｒｏ.pdf", "casa": true},
+  {"padrao": "fibra", "nome": "Fatura ﬁbra.pdf", "casa": true}
+]

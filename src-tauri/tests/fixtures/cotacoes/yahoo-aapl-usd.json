@@ -1,0 +1,40 @@
+{
+  "chart": {
+    "result": [
+      {
+        "meta": {
+          "currency": "USD",
+          "symbol": "AAPL",
+          "exchangeName": "NMS",
+          "fullExchangeName": "NasdaqGS",
+          "instrumentType": "EQUITY",
+          "firstTradeDate": 345479400,
+          "regularMarketTime": 1728676800,
+          "hasPrePostMarketData": true,
+          "gmtoffset": -14400,
+          "timezone": "EDT",
+          "exchangeTimezoneName": "America/New_York",
+          "regularMarketPrice": 229.87,
+          "chartPreviousClose": 228.00,
+          "priceHint": 2,
+          "dataGranularity": "1d",
+          "range": "5d",
+          "validRanges": ["1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"]
+        },
+        "timestamp": [1728307800, 1728394200, 1728480600, 1728567000, 1728653400],
+        "indicators": {
+          "quote": [
+            {
+              "low": [226.50, 227.10, 228.00, 228.50, 229.00],
+              "high": [230.10, 230.50, 231.00, 231.20, 231.50],
+              "open": [227.00, 227.50, 228.20, 229.00, 229.50],
+              "volume": [45000000, 42000000, 48000000, 51000000, 49000000],
+              "close": [228.00, 228.50, 229.10, 229.40, 229.87]
+            }
+          ]
+        }
+      }
+    ],
+    "error": null
+  }
+}

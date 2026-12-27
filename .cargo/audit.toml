@@ -1,0 +1,24 @@
+# Vulnerabilidades do RustSec já avaliadas e aceitas (lidas por `cargo audit`).
+# Cada exceção tem motivo e condição de saída; sem isso, ela não entra.
+# Exceções ativas: RUSTSEC-2026-0459 (sem correção disponível na linha sqlx 0.9) e RUSTSEC-2026-0724 (exclusiva de D-Bus no Linux).
+
+[advisories]
+ignore = [
+    # RUSTSEC-2026-0459 (CVE-2026-119375, gravidade média 6,8): SQLite abaixo de 3.54.0 pode devolver memória não
+    # inicializada ao abrir um banco junto de um `-wal` de outro tamanho de página, preparado de propósito (ataque local,
+    # a vítima tem de abrir os dois arquivos).
+    # Por que não dá para corrigir agora: o `sqlx` 0.9.0 (a mais nova) aceita `libsqlite3-sys` só abaixo de 0.38, e o próprio
+    # alerta diz que o `bundled-sqlcipher` continua afetado na 0.39.x (SQLite 3.53.4). O app usa SQLCipher 4.10 (SQLite 3.50.4).
+    # Exposição: o banco do app é criado por ele mesmo; o único caminho de arquivo de terceiros é restaurar um backup com `-wal` ao lado.
+    # Condição de saída: sair `sqlx` com `libsqlite3-sys` 0.39 ou mais nova E SQLCipher com SQLite 3.54 ou mais novo; então atualizar e remover esta linha.
+    "RUSTSEC-2026-0459",
+    # RUSTSEC-2026-0724 (gravidade média 5,5, 26/12/2026): `zbus` 5.19.0 pode desconectar um programa do D-Bus ao
+    # receber mensagem com campo de cabeçalho desconhecido.
+    # Por que não dá para corrigir agora: dependência transitiva de `tauri-plugin-notification` 2.7.0 (e `notify-rust`
+    # 4.18.0), `tauri-plugin-opener` 2.7.2 e `tauri-plugin-single-instance` 2.5.4, que ainda travam em `zbus` 5.x
+    # (correção só em `>= 6.9.0`).
+    # Exposição: zero no Windows — `zbus` é exclusivo de D-Bus no Linux/Unix e não entra no binário Windows
+    # (`cargo tree --target x86_64-pc-windows-msvc -i zbus` retorna vazio).
+    # Condição de saída: plugins Tauri v2 atualizarem para `zbus >= 6.9.0`; então rodar `cargo update` e remover esta linha.
+    "RUSTSEC-2026-0724",
+]

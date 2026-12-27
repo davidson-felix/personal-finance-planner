@@ -1,0 +1,7 @@
+<configuration version="37">
+    <folder id="abcde-fghij" label="Documentos" path="C:\Users\Teste\Sync\Documentos" type="sendreceive" rescanIntervalS="3600">
+        <device id="AAAAAAA-BBBBBBB-CCCCCCC-DDDDDDD-EEEEEEE-FFFFFFF-GGGGGGG-HHHHHHH"></device>
+    </folder>
+    <folder id="klmno-pqrst" label="Fotos" path="C:\Users\Teste\Sync\Fotos" type="sendonly">
+    </folder>
+</configuration>

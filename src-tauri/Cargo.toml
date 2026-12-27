@@ -1,0 +1,129 @@
+[package]
+name = "tauri-app"
+version = "2.56.1"
+description = "Planejador de Contas — controle financeiro pessoal"
+authors = ["davidson-felix"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "tauri_app_lib"
+# Só rlib: o app é desktop Windows e o .exe liga direto nele. staticlib/cdylib
+# (vindos do template, exigidos só por iOS/Android) geravam a cada release uma
+# .lib de ~180 MB e uma DLL que ninguém usava. Tamanho do .exe e tempo de build
+# não mudam (medido set/2026) — quem domina é o LTO do .exe. Se um dia houver
+# build mobile, volte com ["staticlib", "cdylib", "rlib"].
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# protocol-asset: miniaturas do Extrato (convertFileSrc -> asset://), escopo
+# limitado a $APPDATA/thumbnails em tauri.conf.json.
+# tracing: liga os spans nativos de IPC do Tauri (`ipc::request::handle`, com o
+# nome do comando) — a camada `apm::ipc` mede cada comando a partir deles.
+tauri = { version = "2", features = ["tray-icon", "image-png", "protocol-asset", "tracing"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sqlx = { version = "0.9.0", features = ["sqlite", "runtime-tokio", "migrate"] }
+# SQLite com SQLCipher (camada 3, banco cifrado em repouso). Troca o SQLite embutido do sqlx pelo SQLCipher 4.10
+# e compila o OpenSSL do código-fonte, estático: o exe não ganha DLL ao lado e não briga com a `libcrypto` do sidecar
+# (spike aprovado. A versão tem de ser a mesma que o sqlx 0.9 usa.
+libsqlite3-sys = { version = "=0.37.0", features = ["bundled-sqlcipher-vendored-openssl"] }
+tauri-plugin-dialog = "2.7.3"
+regex = "1.13.1"
+unicode-normalization = "0.1.25"
+chrono = { version = "0.4.45", features = ["clock"] }
+uuid = { version = "1.26.1", features = ["v4"] }
+trash = "5.2.9"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tokio = { version = "1.53.1", features = ["macros", "rt-multi-thread", "sync", "time", "process", "io-util"] }
+# `buffered`: varre os meses do ano com concorrência limitada DENTRO da mesma
+# tarefa tokio — `JoinSet` perderia o acumulador task-local do `apm::detalhar`.
+# Já vinha no Cargo.lock pelo sqlx.
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+notify = "8.2.0"
+reqwest = { version = "0.13", features = ["json"] }
+# CSV do Tesouro Transparente vem em Latin-1 (ISO-8859-1), não UTF-8 —
+# from_utf8_lossy geraria "?" nos nomes de titulo acentuados.
+encoding_rs = "0.8"
+# Hash de conteúdo (não-criptográfico) pro nome do arquivo de miniatura em
+# cache — nenhuma crate de hash existia no projeto até aqui.
+blake3 = "1.5"
+# Telemetria local (apm/): perf.log offline em ~/.planejador/logs. Sem
+# env-filter (puxaria regex de novo por um filtro que `Targets` já resolve).
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "fmt", "registry", "chrono"] }
+# Cofre do PIN de bloqueio (seguranca/cofre.rs): PBKDF2-HMAC-SHA256 derivado
+# e comparado no Rust (tempo constante via subtle), salt do RNG do SO, senha
+# zerada da memória no Drop. Todas já vinham no Cargo.lock pelo sqlx/tauri,
+# exceto o pbkdf2 (RustCrypto, ~300 linhas sobre o hmac).
+pbkdf2 = { version = "0.13", features = ["hmac"] }
+sha2 = "0.11"
+subtle = "2.6"
+zeroize = "1.8"
+getrandom = "0.3"
+# Senhas de PDF por emissor (extracao/senhas.rs): ficam no Gerenciador de
+# Credenciais do Windows (cofre do SO), nunca no SQLite, em log ou em
+# argumento de processo — vao ao extrator so pelo stdin do daemon.
+keyring = { version = "3.6", features = ["windows-native"] }
+tracing-appender = "0.2"
+calamine = { version = "0.39", features = ["dates"] }
+# Backup cifrado `.planbak` (protecao/planbak.rs): AES-256-GCM por bloco e Argon2id para a frase. Sem
+# `getrandom` próprio (o sorteio vem do `getrandom` acima) e com zeroize nas chaves internas.
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "zeroize"] }
+argon2 = { version = "0.6.0", default-features = false, features = ["alloc", "zeroize"] }
+
+# Memória privada do processo e da árvore de filhos (WebView2, extrator) —
+# a mesma windows-sys que o tauri já traz no Cargo.lock. Storage_FileSystem:
+# MoveFileExW sem REPLACE_EXISTING, para a caixa de entrada nunca sobrescrever.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_System_DataExchange",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+
+# Guia de tamanho do Tauri: https://tauri.app/concept/size/#cargo-configuration
+# opt-level 3 (não "s"/"z") de propósito: prioriza inicialização e resposta
+# mais rápidas sobre alguns KB de binário. lto + codegen-units = 1 dão ao
+# otimizador o crate inteiro de uma vez; strip tira símbolos de debug;
+# panic = "abort" dispensa o código de unwinding (handlers nunca dão panic).
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+# target/debug chegou a 74 GB (set/2026): 45 GB de cache incremental + 23 GB
+# de .rlib/.pdb, inflados pelo debuginfo completo. line-tables-only mantém
+# arquivo:linha nos backtraces e panics do nosso código; as dependências ficam
+# sem debuginfo (ninguém depura por dentro do tauri/sqlx). Não afeta o release
+# nem o app instalado. Precisa inspecionar variáveis no depurador? Troque
+# temporariamente por `debug = true`.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[dev-dependencies]
+tempfile = "3.27.0"
+tokio = { version = "1.53.1", features = ["test-util"] }

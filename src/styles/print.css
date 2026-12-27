@@ -1,0 +1,26 @@
+/* Impressão do relatório mensal (RelatorioImpressaoDialog): esconde o app
+   inteiro (`#root`) e mostra só a `.print-area` do diálogo — que, sendo
+   renderizada num portal do Base UI, já fica fora de `#root` no DOM, então
+   escondê-lo não some com ela. Fora de `@media print` isso não tem efeito
+   nenhum. */
+@media print {
+  #root {
+    display: none !important;
+  }
+
+  .print-area {
+    position: fixed;
+    inset: 0;
+    max-height: none !important;
+    overflow: visible !important;
+    background: white;
+    color: black;
+  }
+
+  .print-area,
+  .print-area * {
+    color: #000 !important;
+    border-color: #999 !important;
+    background: transparent !important;
+  }
+}

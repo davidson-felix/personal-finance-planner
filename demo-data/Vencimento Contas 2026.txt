@@ -1,0 +1,8 @@
+JAN26
+1) Sample Utility Bill: dia 10 (150,00) FALTA
+2) Sample Internet: dia 15 (100,00) OK
+3) Sample Rent: dia 05 (1.500,00) OK
+______________________________________________________________
+FEV26
+1) Sample Utility Bill: dia 10 (160,00) FALTA
+2) Sample Water Bill: dia 20 (80,00) FALTA

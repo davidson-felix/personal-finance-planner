@@ -1,0 +1,5 @@
+<?xml version="1.0"?>
+<!DOCTYPE configuration [<!ENTITY externa SYSTEM "file:///C:/Windows/win.ini">]>
+<configuration version="37">
+    <folder id="abcde-fghij" label="&externa;" path="&externa;" type="sendreceive"></folder>
+</configuration>

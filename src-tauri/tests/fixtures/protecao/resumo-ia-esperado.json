@@ -1,0 +1,11 @@
+{
+  "geradoEm": "2026-10-16T12:00:00.000Z",
+  "patrimonioTotalCentavosBrl": 1000000,
+  "porClasse": [
+    { "classe": "Ações BR", "totalCentavosBrl": 600000, "percentualBp": 6000 },
+    { "classe": "FIIs", "totalCentavosBrl": 300000, "percentualBp": 3000 },
+    { "classe": "Internacional", "totalCentavosBrl": 100000, "percentualBp": 1000 }
+  ],
+  "porDestino": [],
+  "metasProgresso": []
+}

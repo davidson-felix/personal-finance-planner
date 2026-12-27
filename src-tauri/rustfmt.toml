@@ -1,0 +1,5 @@
+# Largura escolhida por medição (set/2026): entre 100–180 colunas, 120 com
+# heurística "Max" foi a que menos reescreveu o código já existente — que
+# nasceu sem rustfmt e com linhas longas. `check.ps1` exige este formato.
+max_width = 120
+use_small_heuristics = "Max"

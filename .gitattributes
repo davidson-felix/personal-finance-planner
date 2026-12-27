@@ -1,0 +1,6 @@
+# Scripts shell em LF para evitar problemas de CRLF no Windows.
+*.sh        text eol=lf
+# O sqlx guarda o checksum de cada migração: com CRLF (autocrlf no Windows) o banco não abre.
+src-tauri/migrations/*.sql text eol=lf
+# Fixtures da Protecao: bytes exatos (BOM, arquivo truncado e vazio); autocrlf nao pode mexer.
+src-tauri/tests/fixtures/protecao/* -text

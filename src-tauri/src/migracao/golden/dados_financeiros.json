@@ -1,0 +1,7 @@
+{
+  "energia|2026-09": { "valor": 189.9, "status": "pago", "vencimento": "2026-09-15" },
+  "internet|2026-09": { "valor": -15.5, "status": "pago", "observacao": "estorno da operadora" },
+  "agua|2026-09": { "valor": 1e-7 },
+  "gas|2026-09": { "valor": 89.99999999999999, "previsto": 90 },
+  "condominio|2026-09": { "valor": 500, "previsto": 480, "status": "aguardando-boleto" }
+}
