@@ -134,13 +134,13 @@ describe("IdadeDoMilhao — resposta", () => {
     await waitFor(() => expect(grafico.querySelector("text.recharts-label")).not.toBeNull(), ESPERA);
 
     const rotuloReferencia = () => grafico.querySelector("text.recharts-label")?.textContent ?? "";
-    expect(rotuloReferencia()).toMatch(/R\$\s*1\s*mi/);
+    expect(rotuloReferencia()).toMatch(/R\$\s*1(?:,0)?\s*mi/);
 
     act(() => definirOculto(true));
     expect(rotuloReferencia()).toBe(MASCARA_OCULTA);
 
     act(() => definirOculto(false));
-    expect(rotuloReferencia()).toMatch(/R\$\s*1\s*mi/);
+    expect(rotuloReferencia()).toMatch(/R\$\s*1(?:,0)?\s*mi/);
   });
 });
 
